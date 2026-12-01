@@ -1,7 +1,8 @@
-main = interact $ show . (\input -> (solve1 input, solve2 input)) . lines
+main = interact $ show . (\input -> (solve1 input, solve2 input))
 
 ---------------- SHARED ----------------
 
+-- sublists [1, 2, 3] ->  [[1, 2, 3], [2, 3], [3]]
 sublists :: String -> [String]
 sublists [] = []
 sublists xs@(_ : xs') = xs : sublists xs'
@@ -20,24 +21,24 @@ countSubstrs what dist str = length $ filter (isSubstr what dist) $ sublists str
 -- Count "XMAS" horizontal, vertical,
 -- diagonal and backwards separately.
 
-solve1 :: [String] -> Int
+solve1 :: String -> Int
 solve1 input = do
-  let width = length (head input) - 1 -- ignore \n
-  let one_input = concat input
-  let rev_input = reverse one_input
+  let width = length (head $ lines input)
+  let rev_input = reverse input
   let countXmas = countSubstrs "XMAS"
-  countXmas 0 one_input -- horizontal right
+  countXmas 0 input -- horizontal right
     + countXmas 0 rev_input -- horizontal left
-    + countXmas width one_input -- vertical down
+    + countXmas width input -- vertical down
     + countXmas width rev_input -- vertical up
-    + countXmas (width - 1) one_input -- diagonal down left
+    + countXmas (width - 1) input -- diagonal down left
     + countXmas (width - 1) rev_input -- diagonal up right
-    + countXmas (width + 1) one_input -- diagonal down right
+    + countXmas (width + 1) input -- diagonal down right
     + countXmas (width + 1) rev_input -- diagonal up left
 
+-- 2437 too low
 -- 2452 too low
 
 ---------------- SOLUTION 2 ----------------
 
-solve2 :: [String] -> Int
+solve2 :: String -> Int
 solve2 input = -1
