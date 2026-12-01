@@ -25,6 +25,7 @@ Below is a list of the years I have participated in:
 
 |                 Year                  |              Language               | Stars |                               Solutions                                |
 | :-----------------------------------: | :---------------------------------: | :---: | :--------------------------------------------------------------------: |
+| [2026](https://adventofcode.com/2026) | [NASM x86-64](https://www.nasm.us/) |  1⭐   | [📁/](https://github.com/WilliamRagstad/Advent-of-Code/tree/main/2026) |
 | [2024](https://adventofcode.com/2024) | [Haskell](https://www.haskell.org/) |  6⭐   | [📁/](https://github.com/WilliamRagstad/Advent-of-Code/tree/main/2024/) |
 | [2023](https://adventofcode.com/2023) |      [F#](https://fsharp.org/)      |  12⭐  | [📁/](https://github.com/WilliamRagstad/Advent-of-Code/tree/main/2023/) |
 | [2022](https://adventofcode.com/2022) | [Rust](https://www.rust-lang.org/)  |  8⭐   | [📁/](https://github.com/WilliamRagstad/Advent-of-Code/tree/main/2022)  |
@@ -32,5 +33,4 @@ Below is a list of the years I have participated in:
 
 ## Notice
 
-My solutions aren't always the most efficient, idiomatic or readable as I try to solve the problems as quickly as possible.
-I'm hoping to improve on both of these things in the future.
+My solutions prioritize learning and solving puzzles; they may not be the most efficient, idiomatic or readable.
