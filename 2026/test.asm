@@ -4,7 +4,8 @@ global main
 extern fread
 extern stdin
 extern printf
-extern solve_both
+extern part1
+extern part2
 
 section .rodata
     part1_format db "Part 1: %ld", 10, 0
@@ -17,7 +18,6 @@ section .text
 main:
     push rbp
     mov rbp, rsp
-    sub rsp, 16
 
     lea rdi, [input_buffer]
     mov esi, 1
@@ -29,19 +29,19 @@ main:
     mov byte [rdi], 0
 
     lea rdi, [input_buffer]
-    call solve_both
-    mov [rsp + 8], rdx
+    call part1
     mov rsi, rax
     lea rdi, [part1_format]
     xor eax, eax
     call printf
 
-    mov rsi, [rsp + 8]
+    lea rdi, [input_buffer]
+    call part2
+    mov rsi, rax
     lea rdi, [part2_format]
     xor eax, eax
     call printf
 
     xor eax, eax
-    add rsp, 16
     pop rbp
     ret
