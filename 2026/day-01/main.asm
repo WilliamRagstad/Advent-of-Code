@@ -3,6 +3,7 @@ global part2
 
 section .bss
     frequencies resd 1000
+    last_input resq 1
 
 section .text
 ; Input: RDI = null-terminated text. Output: RAX = frequency table.
@@ -11,6 +12,8 @@ count_ids:
     push r12
     mov r12, rdi
     lea rbx, [rel frequencies]
+    cmp r12, [rel last_input]
+    je .cached
     mov rdi, rbx
     xor eax, eax
     mov ecx, 1000
@@ -45,6 +48,8 @@ count_ids:
     inc rdi
     jmp .parse
 .done:
+    mov [rel last_input], r12
+.cached:
     mov rax, rbx
     pop r12
     pop rbx
@@ -138,5 +143,6 @@ part2:
     mov rdi, rax
     mov esi, 1
     call product_of_three
+    mov qword [rel last_input], 0
     add rsp, 8
     ret
