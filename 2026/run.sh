@@ -26,8 +26,12 @@ nasm -f elf64 "$day_dir/main.asm" -o "$tmp_dir/solution.o"
 nasm -f elf64 "$year_dir/test.asm" -o "$tmp_dir/test.o"
 gcc -no-pie "$tmp_dir/test.o" "$tmp_dir/solution.o" -o "$tmp_dir/main"
 
+if [[ -f $day_dir/test.txt ]]; then
+  "$tmp_dir/main" < "$day_dir/test.txt"
+fi
+
 if [[ -f $day_dir/input.txt ]]; then
   "$tmp_dir/main" < "$day_dir/input.txt"
-else
+elif [[ ! -f $day_dir/test.txt ]]; then
   "$tmp_dir/main"
 fi
