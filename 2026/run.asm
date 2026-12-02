@@ -8,8 +8,7 @@ extern part1
 extern part2
 
 section .rodata
-    part1_format db "Part 1: %ld", 10, 0
-    part2_format db "Part 2: %ld", 10, 0
+    answer_format db "%ld", 10, 0
 
 section .bss
     input_buffer resb 8388608
@@ -31,14 +30,14 @@ main:
     lea rdi, [input_buffer]
     call part1
     mov rsi, rax
-    lea rdi, [part1_format]
+    lea rdi, [answer_format]
     xor eax, eax
     call printf
 
     lea rdi, [input_buffer]
     call part2
     mov rsi, rax
-    lea rdi, [part2_format]
+    lea rdi, [answer_format]
     xor eax, eax
     call printf
 
