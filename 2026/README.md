@@ -17,7 +17,7 @@ Install NASM and GCC. From the repository root, run a day with:
 ./2026/run.sh day1
 ```
 
-The runner assembles the day's `main.asm`, links it with the shared `test.asm` and the system C library, then runs the program with that day's `input.txt` on standard input.
+The runner assembles the day's `main.asm`, links it with the shared `run.asm` and the system C library, then runs the program with that day's `input.txt` on standard input.
 
 Each day lives in a zero-padded directory such as `01/` or `02/`. Create a new day from the root template:
 

@@ -13,8 +13,8 @@ tmp_dir=$(mktemp -d)
 trap 'rm -rf "$tmp_dir"' EXIT
 
 nasm -f elf64 "$day_dir/main.asm" -o "$tmp_dir/solution.o"
-nasm -f elf64 "$script_dir/test.asm" -o "$tmp_dir/test.o"
-gcc -no-pie "$tmp_dir/test.o" "$tmp_dir/solution.o" -o "$tmp_dir/main"
+nasm -f elf64 "$script_dir/run.asm" -o "$tmp_dir/run.o"
+gcc -no-pie "$tmp_dir/run.o" "$tmp_dir/solution.o" -o "$tmp_dir/main"
 
 ran_tests=false
 for test_file in "$day_dir"/test*.txt; do
